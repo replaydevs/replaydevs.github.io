@@ -1,0 +1,112 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { t, localePath } from '../i18n/ui';
+
+const lang = 'en';
+---
+<BaseLayout title={t(lang, 'compat.title')} description={t(lang, 'compat.lead')} lang={lang}>
+  <div class="page-header">
+    <div class="container">
+      <p class="eyebrow">RePlayDevs</p>
+      <h1>{t(lang, 'compat.title')}</h1>
+      <p class="lead">{t(lang, 'compat.lead')}</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <h2 style="margin-top:0;">{t(lang, 'compat.levels.title')}</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Level</th><th>Meaning</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="status-pill status-unverified">Not verified</span></td>
+              <td>{t(lang, 'compat.levels.unverified.desc')}</td>
+            </tr>
+            <tr>
+              <td><span class="status-pill status-observed">Builds</span></td>
+              <td>{t(lang, 'compat.levels.builds.desc')}</td>
+            </tr>
+            <tr>
+              <td><span class="status-pill status-observed">Boots / observed</span></td>
+              <td>{t(lang, 'compat.levels.boots.desc')}</td>
+            </tr>
+            <tr>
+              <td><span class="status-pill status-verified">Limited</span></td>
+              <td>{t(lang, 'compat.levels.limited.desc')}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="notice notice-info" style="margin-top:1rem;">
+        <p><strong>Important:</strong> A "boots / observed" result is scoped to the stated environment and test case. It does not mean general game compatibility. Real hardware is unverified unless explicitly stated.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-muted">
+    <div class="container">
+      <h2 style="margin-top:0;">{t(lang, 'compat.perProject')}</h2>
+
+      <article class="card" style="margin-bottom:1.25rem;">
+        <h3 style="margin-top:0;"><a href={localePath(lang, '/projects/oss-3do-bios/')}>oss-3do-bios</a></h3>
+        <p class="muted small">Source: project STATUS.md (2026-12-23). Last verified on this site: 2026-12-25.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Item</th><th>Status</th><th>Scope / note</th></tr></thead>
+            <tbody>
+              <tr><td>Builds 1MiB ROM</td><td><span class="status-pill status-verified">Verified</span></td><td>Builds from source.</td></tr>
+              <tr><td>CD boot</td><td><span class="status-pill status-verified">Verified</span></td><td>Observed in project testing.</td></tr>
+              <tr><td>Disc OS boots to shell</td><td><span class="status-pill status-observed">Observed</span></td><td>Observed on 5DO.</td></tr>
+              <tr><td>GAME-A-DISC-01 opening scene</td><td><span class="status-pill status-observed">Observed</span></td><td>Observed on 5DO (15k frames).</td></tr>
+              <tr><td>Splash</td><td><span class="status-pill status-observed">Observed</span></td><td>Observed on 5DO.</td></tr>
+              <tr><td>Real hardware</td><td><span class="status-pill status-unverified">Not verified</span></td><td>HARDWARE_UNVERIFIED.</td></tr>
+              <tr><td>Save / load / NVRAM</td><td><span class="status-pill status-unverified">Not verified</span></td><td>Not confirmed.</td></tr>
+              <tr><td>Disc-swap continuation</td><td><span class="status-pill status-unverified">Not verified</span></td><td>Not confirmed.</td></tr>
+              <tr><td>Menu navigation</td><td><span class="status-pill status-unverified">Not verified</span></td><td>Not confirmed.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="card" style="margin-bottom:1.25rem;">
+        <h3 style="margin-top:0;"><a href={localePath(lang, '/projects/replay3do/')}>RePlay3DO</a></h3>
+        <p class="muted small">Last verified on this site: 2026-12-25.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Item</th><th>Status</th><th>Scope / note</th></tr></thead>
+            <tbody>
+              <tr><td>Project stage</td><td><span class="status-pill status-observed">Early alpha</span></td><td>v0.1.0-alpha.1 (repository-reported).</td></tr>
+              <tr><td>Commercial game boot</td><td><span class="status-pill status-unverified">Not verified</span></td><td>No commercial game has been verified to boot.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="card" style="margin-bottom:1.25rem;">
+        <h3 style="margin-top:0;"><a href={localePath(lang, '/projects/oss-pce-cd-bios/')}>oss-pce-cd-bios</a></h3>
+        <p class="muted small">Last verified on this site: 2026-12-25.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Item</th><th>Status</th><th>Scope / note</th></tr></thead>
+            <tbody>
+              <tr><td>DEV routines</td><td><span class="status-pill status-observed">33/81</span></td><td>Project-reported.</td></tr>
+              <tr><td>Reference ABI verified</td><td><span class="status-pill status-observed">0/81</span></td><td>Project-reported.</td></tr>
+              <tr><td>Retail title screen</td><td><span class="status-pill status-unverified">Not observed</span></td><td>No retail title screen observed (G5_OBSERVED=false).</td></tr>
+              <tr><td>Usable BIOS replacement</td><td><span class="status-pill status-unverified">No</span></td><td>Not a usable replacement at this time. Release blocked.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3 style="margin-top:0;">Related tools</h3>
+        <p class="muted">BiosDevKit, OpenDumper, zmd-rs, and zmd-spec are listed as related projects/tools. See their project pages or repositories for their own status. No compatibility claims are made for them on this page.</p>
+        <p><a href={localePath(lang, '/projects/related/')}>View related projects</a></p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

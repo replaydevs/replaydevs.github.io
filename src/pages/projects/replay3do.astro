@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StatusBadge from '../../components/StatusBadge.astro';
+import { t, localePath } from '../../i18n/ui';
+import { getProject } from '../../data/projects';
+
+const lang = 'en';
+const p = getProject('replay3do')!;
+---
+<BaseLayout
+  title="RePlay3DO"
+  description="A 3DO emulator written in Rust. Early alpha. No commercial game has been verified to boot."
+  lang={lang}
+>
+  <div class="page-header">
+    <div class="container">
+      <p class="eyebrow"><a href={localePath(lang, '/projects/')} style="color:inherit;">{t(lang, 'project.back')}</a> / RePlay</p>
+      <h1>RePlay3DO</h1>
+      <p class="lead">A 3DO emulator written in Rust. Early alpha, with honest status reporting.</p>
+      <div class="project-hero-meta">
+        <StatusBadge status={p.status} label={p.statusLabel[lang]} />
+        <span class="muted"><strong>{t(lang, 'project.license')}:</strong> Under consideration (not yet selected)</span>
+        <span class="muted"><strong>{t(lang, 'project.languages')}:</strong> {p.languages.join(', ')}</span>
+        <span class="muted"><strong>{t(lang, 'project.lastVerified')}:</strong> {p.lastVerified}</span>
+      </div>
+      <div class="project-links">
+        <a href={p.repoUrl} rel="noopener noreferrer">{t(lang, 'project.repo')}</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <section class="project-section">
+      <h2>Overview</h2>
+      <div class="prose">
+        <p><strong>RePlay3DO</strong> is an open-source 3DO emulator in the RePlay series, written in Rust. The project is in an early alpha stage (v0.1.0-alpha.1 as reported by the repository).</p>
+        <div class="notice notice-warn">
+          <p><strong>Early alpha.</strong> No commercial game has been verified to boot. Do not expect playable compatibility at this stage.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <h2>Current status</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Item</th><th>Status</th><th>Notes</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Project stage</td>
+              <td><span class="status-pill status-observed">Early alpha</span></td>
+              <td>v0.1.0-alpha.1 (repository-reported).</td>
+            </tr>
+            <tr>
+              <td>Commercial game boot</td>
+              <td><span class="status-pill status-unverified">Not verified</span></td>
+              <td>No commercial game has been verified to boot.</td>
+            </tr>
+            <tr>
+              <td>GitHub Release</td>
+              <td><span class="status-pill status-unverified">None</span></td>
+              <td>No GitHub Release is published.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <h2>License</h2>
+      <div class="prose">
+        <p>The repository license is <strong>not yet selected</strong> (under consideration). This website does not claim a license for RePlay3DO. Please check the repository for the current status before using or contributing code.</p>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <h2>Links</h2>
+      <div class="prose">
+        <ul>
+          <li><a href={p.repoUrl} rel="noopener noreferrer">GitHub repository</a></li>
+        </ul>
+        <p class="small muted">This page describes only publicly verified facts. Last verified: {p.lastVerified}.</p>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

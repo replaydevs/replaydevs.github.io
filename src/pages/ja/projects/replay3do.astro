@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import StatusBadge from '../../../components/StatusBadge.astro';
+import { t, localePath } from '../../../i18n/ui';
+import { getProject } from '../../../data/projects';
+
+const lang = 'ja';
+const p = getProject('replay3do')!;
+---
+<BaseLayout
+  title="RePlay3DO"
+  description="Rustで書かれた3DOエミュレーター。初期アルファ。市販ゲームの起動は確認されていません。"
+  lang={lang}
+>
+  <div class="page-header">
+    <div class="container">
+      <p class="eyebrow"><a href={localePath(lang, '/projects/')} style="color:inherit;">{t(lang, 'project.back')}</a> / RePlay</p>
+      <h1>RePlay3DO</h1>
+      <p class="lead">Rustで書かれた3DOエミュレーター。初期アルファ段階で、状況を正直に報告しています。</p>
+      <div class="project-hero-meta">
+        <StatusBadge status={p.status} label={p.statusLabel[lang]} />
+        <span class="muted"><strong>{t(lang, 'project.license')}:</strong> 未選定（検討中）</span>
+        <span class="muted"><strong>{t(lang, 'project.languages')}:</strong> {p.languages.join(', ')}</span>
+        <span class="muted"><strong>{t(lang, 'project.lastVerified')}:</strong> {p.lastVerified}</span>
+      </div>
+      <div class="project-links">
+        <a href={p.repoUrl} rel="noopener noreferrer">{t(lang, 'project.repo')}</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <section class="project-section">
+      <h2>概要</h2>
+      <div class="prose">
+        <p><strong>RePlay3DO</strong> は、RePlayシリーズのオープンソース3DOエミュレーターです。Rustで実装されています。プロジェクトは初期アルファ段階です（リポジトリ報告では v0.1.0-alpha.1）。</p>
+        <div class="notice notice-warn">
+          <p><strong>初期アルファです。</strong>市販ゲームの起動は確認されていません。現時点でプレイ可能な互換性は期待しないでください。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <h2>現在の状況</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>項目</th><th>状態</th><th>メモ</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>プロジェクト段階</td>
+              <td><span class="status-pill status-observed">初期アルファ</span></td>
+              <td>v0.1.0-alpha.1（リポジトリ報告）。</td>
+            </tr>
+            <tr>
+              <td>市販ゲームの起動</td>
+              <td><span class="status-pill status-unverified">未検証</span></td>
+              <td>市販ゲームの起動は確認されていません。</td>
+            </tr>
+            <tr>
+              <td>GitHub Release</td>
+              <td><span class="status-pill status-unverified">なし</span></td>
+              <td>GitHub Releaseは公開されていません。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <h2>ライセンス</h2>
+      <div class="prose">
+        <p>リポジトリのライセンスは<strong>未選定</strong>（検討中）です。このサイトはRePlay3DOのライセンスを断定しません。コードの利用や貢献の前に、リポジトリの最新状況を確認してください。</p>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <h2>リンク</h2>
+      <div class="prose">
+        <ul>
+          <li><a href={p.repoUrl} rel="noopener noreferrer">GitHubリポジトリ</a></li>
+        </ul>
+        <p class="small muted">このページは公開され確認できた事実のみを記載しています。最終確認: {p.lastVerified}。</p>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

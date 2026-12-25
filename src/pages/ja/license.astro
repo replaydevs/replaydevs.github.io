@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { t } from '../../i18n/ui';
+import { projects } from '../../data/projects';
+
+const lang = 'ja';
+const siteRepoLicenseUrl = 'https://github.com/replaydevs/replaydevs.github.io/blob/main/LICENSE';
+---
+<BaseLayout title={t(lang, 'license.title')} description={t(lang, 'license.lead')} lang={lang}>
+  <div class="page-header">
+    <div class="container">
+      <p class="eyebrow">RePlayDevs</p>
+      <h1>{t(lang, 'license.title')}</h1>
+      <p class="lead">{t(lang, 'license.lead')}</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container prose">
+      <h2>このウェブサイト</h2>
+      <p>このウェブサイトのソースコードは <strong>MIT License</strong> で提供されます。ウェブサイトリポジトリの <a href={siteRepoLicenseUrl} rel="noopener noreferrer">LICENSE</a> ファイルを参照してください。</p>
+      <p>このサイトのテキストコンテンツと暫定ロゴマークは、特記のない限りRePlayDevsのために作成されたオリジナルの著作物です。ロゴは暫定マークであり、変更される可能性があります。</p>
+      <p class="small muted">このページは実務的な要約です。ウェブサイトのソースコードライセンスの正式な本文は、リポジトリのLICENSEファイルです。</p>
+
+      <h2>プロジェクトのライセンス</h2>
+      <p>掲載している各プロジェクトには、それぞれ独自のライセンスがあります。正式なライセンスと最新状況は、各プロジェクトのリポジトリを確認してください。</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>プロジェクト</th><th>ライセンス</th><th>メモ</th></tr>
+          </thead>
+          <tbody>
+            {projects.map((p) => (
+              <tr>
+                <td><a href={p.repoUrl} rel="noopener noreferrer">{p.name}</a></td>
+                <td>{p.license === 'under-consideration' ? '未選定（検討中）' : p.license}</td>
+                <td>{p.licenseNote ? p.licenseNote[lang] : '—'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h2>第三者の素材</h2>
+      <p>このサイトは、著作権のあるゲームROM、プロプライエタリBIOSイメージ、第三者のゲーム資産を配布しません。プラットフォーム名や製品名は識別目的でのみ使用される場合があり、提携や支持を主張するものではありません。</p>
+    </div>
+  </section>
+</BaseLayout>

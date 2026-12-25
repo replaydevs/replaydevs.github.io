@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { t } from '../i18n/ui';
+import { projects } from '../data/projects';
+
+const lang = 'en';
+const siteRepoLicenseUrl = 'https://github.com/replaydevs/replaydevs.github.io/blob/main/LICENSE';
+---
+<BaseLayout title={t(lang, 'license.title')} description={t(lang, 'license.lead')} lang={lang}>
+  <div class="page-header">
+    <div class="container">
+      <p class="eyebrow">RePlayDevs</p>
+      <h1>{t(lang, 'license.title')}</h1>
+      <p class="lead">{t(lang, 'license.lead')}</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container prose">
+      <h2>This website</h2>
+      <p>The source code for this website is provided under the <strong>MIT License</strong>. See the <a href={siteRepoLicenseUrl} rel="noopener noreferrer">LICENSE</a> file in the website repository.</p>
+      <p>The text content and the provisional logo mark on this site are original works created for RePlayDevs unless otherwise noted. They are provided as part of this website; the logo is a provisional mark and may change.</p>
+      <p class="small muted">This page is a practical summary. The repository LICENSE file is the authoritative text for the website source code license.</p>
+
+      <h2>Project licenses</h2>
+      <p>Each listed project has its own license. Always check the project repository for the authoritative license and current status.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Project</th><th>License</th><th>Note</th></tr>
+          </thead>
+          <tbody>
+            {projects.map((p) => (
+              <tr>
+                <td><a href={p.repoUrl} rel="noopener noreferrer">{p.name}</a></td>
+                <td>{p.license === 'under-consideration' ? 'Under consideration (not yet selected)' : p.license}</td>
+                <td>{p.licenseNote ? p.licenseNote[lang] : '—'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Third-party materials</h2>
+      <p>This site does not distribute copyrighted game ROMs, proprietary BIOS images, or third-party game assets. Platform and product names may be used for identification purposes only; no affiliation or endorsement is claimed.</p>
+    </div>
+  </section>
+</BaseLayout>

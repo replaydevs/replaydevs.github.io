@@ -1,0 +1,35 @@
+---
+import StatusBadge from './StatusBadge.astro';
+import { t, localePath } from '../i18n/ui';
+import type { Project } from '../data/projects';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  project: Project;
+  lang: Lang;
+  /** Link to an internal detail page when available */
+  detailPath?: string;
+}
+
+const { project, lang, detailPath } = Astro.props;
+const name = project.name;
+const summary = project.summary[lang];
+---
+<article class="card">
+  <div style="display:flex; gap:0.6rem; align-items:flex-start; justify-content:space-between; margin-bottom:0.5rem; flex-wrap:wrap;">
+    <h3>
+      {detailPath ? <a href={localePath(lang, detailPath)}>{name}</a> : name}
+    </h3>
+    <StatusBadge status={project.status} label={project.statusLabel[lang]} />
+  </div>
+  <p>{summary}</p>
+  <div class="meta">
+    <span><strong>{t(lang, 'project.license')}:</strong> {project.license === 'under-consideration' ? (lang === 'ja' ? '未選定（検討中）' : 'Under consideration') : project.license}</span>
+    <span><strong>{t(lang, 'project.languages')}:</strong> {project.languages.join(', ')}</span>
+  </div>
+  <div class="card-actions">
+    {detailPath && <a href={localePath(lang, detailPath)}>{lang === 'ja' ? '詳細を見る' : 'View details'}</a>}
+    <a href={project.repoUrl} rel="noopener noreferrer">{t(lang, 'project.repo')}</a>
+    {project.releaseUrl && <a href={project.releaseUrl} rel="noopener noreferrer">{t(lang, 'project.release')}</a>}
+  </div>
+</article>

@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ProjectCard from '../../../components/ProjectCard.astro';
+import { t } from '../../../i18n/ui';
+import { getReplayProjects, getRelatedProjects } from '../../../data/projects';
+
+const lang = 'ja';
+const replay = getReplayProjects();
+const related = getRelatedProjects();
+---
+<BaseLayout title={t(lang, 'projects.title')} description={t(lang, 'projects.lead')} lang={lang}>
+  <div class="page-header">
+    <div class="container">
+      <p class="eyebrow">RePlayDevs</p>
+      <h1>{t(lang, 'projects.title')}</h1>
+      <p class="lead">{t(lang, 'projects.lead')}</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <h2 style="margin-top:0;">{t(lang, 'projects.replay')}</h2>
+      <div class="card-grid">
+        {replay.map((p) => (
+          <ProjectCard project={p} lang={lang} detailPath={`/projects/${p.id}/`} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-muted">
+    <div class="container">
+      <h2 style="margin-top:0;">{t(lang, 'projects.related')}</h2>
+      <p class="muted" style="max-width:48rem;">{t(lang, 'projects.related.note')}</p>
+      <div class="card-grid">
+        {related.map((p) => (
+          <ProjectCard project={p} lang={lang} detailPath="/projects/related/" />
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

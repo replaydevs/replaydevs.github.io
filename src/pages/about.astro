@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { t, localePath } from '../i18n/ui';
+
+const lang = 'en';
+---
+<BaseLayout title={t(lang, 'about.title')} description={t(lang, 'about.lead')} lang={lang}>
+  <div class="page-header">
+    <div class="container">
+      <p class="eyebrow">RePlayDevs</p>
+      <h1>{t(lang, 'about.title')}</h1>
+      <p class="lead">{t(lang, 'about.lead')}</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container prose">
+      <h2>Mission</h2>
+      <p>RePlayDevs builds original open-source technology for the future of retro gaming. Our focus is not only to run old software, but to make classic platforms understandable, preservable, and rebuildable with open tools.</p>
+
+      <h2>What we build</h2>
+      <ul>
+        <li><strong>RePlay series:</strong> original reimplementations for classic platforms (emulators, BIOS replacements, and related components).</li>
+        <li><strong>Tools:</strong> utilities that support preservation, development, and testing.</li>
+        <li><strong>Specs and formats:</strong> open documentation and draft specifications where they help the ecosystem.</li>
+      </ul>
+
+      <h2>Principles</h2>
+      <ul>
+        <li><strong>Open source.</strong> Code and documentation should be readable, buildable, and reusable.</li>
+        <li><strong>Honest status.</strong> We distinguish verified, observed, and unverified results. No fake compatibility claims.</li>
+        <li><strong>Clean-room mindset.</strong> We avoid proprietary BIOS code and copyrighted game assets.</li>
+        <li><strong>Preservation with respect.</strong> Retro platforms deserve careful technical work and clear provenance.</li>
+      </ul>
+
+      <h2>RePlay series</h2>
+      <p>RePlay is the name of our reimplementation series. Current public projects include <a href={localePath(lang, '/projects/replay3do/')}>RePlay3DO</a>, <a href={localePath(lang, '/projects/oss-3do-bios/')}>oss-3do-bios</a>, and <a href={localePath(lang, '/projects/oss-pce-cd-bios/')}>oss-pce-cd-bios</a>.</p>
+
+      <h2>Project ownership and links</h2>
+      <p>Public source repositories are linked from each project page. This website describes only publicly verifiable information and does not distribute copyrighted game assets or proprietary BIOS images.</p>
+
+      <h2>Name and mark</h2>
+      <p><strong>RePlayDevs</strong> and the RePlay series name are used as project names for this initiative. The site logo is a provisional original mark and may change.</p>
+    </div>
+  </section>
+</BaseLayout>

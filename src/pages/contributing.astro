@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { t, localePath } from '../i18n/ui';
+
+const lang = 'en';
+---
+<BaseLayout title={t(lang, 'contributing.title')} description={t(lang, 'contributing.lead')} lang={lang}>
+  <div class="page-header">
+    <div class="container">
+      <p class="eyebrow">RePlayDevs</p>
+      <h1>{t(lang, 'contributing.title')}</h1>
+      <p class="lead">{t(lang, 'contributing.lead')}</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container prose">
+      <h2>Ways to contribute</h2>
+      <ul>
+        <li><strong>Code:</strong> small, focused fixes or features in the relevant project repository.</li>
+        <li><strong>Testing:</strong> build and run tests on emulators or hardware, and report scoped results with environment details.</li>
+        <li><strong>Documentation:</strong> improve build steps, troubleshooting, and status notes.</li>
+        <li><strong>Issues:</strong> report bugs with reproduction steps, logs, and expected/actual behavior.</li>
+      </ul>
+
+      <h2>Before you contribute</h2>
+      <ul>
+        <li>Check the target repository's README, license, and contribution notes.</li>
+        <li>Keep changes small and verifiable.</li>
+        <li>Do not submit proprietary BIOS code, copyrighted game assets, or material with unclear provenance.</li>
+        <li>For compatibility reports, state the environment clearly and mark unverified results as unverified.</li>
+      </ul>
+
+      <h2>Clean-room / provenance expectations</h2>
+      <p>Some projects (especially BIOS replacements) require careful provenance boundaries. Do not copy proprietary code or disassembled proprietary BIOS output into contributions. When in doubt, open an issue describing the approach before writing code.</p>
+
+      <h2>Licensing note</h2>
+      <p>Project licenses differ. Most related projects listed on this site are MIT, but <strong>RePlay3DO's license is not yet selected</strong> (under consideration). Check the repository license before contributing or reusing code.</p>
+      <p>See also: <a href={localePath(lang, '/license/')}>License page</a>.</p>
+
+      <h2>Where to start</h2>
+      <ul>
+        <li><a href="https://github.com/mao2009/oss-3do-bios" rel="noopener noreferrer">oss-3do-bios repository</a></li>
+        <li><a href="https://github.com/mao2009/RePlay3DO" rel="noopener noreferrer">RePlay3DO repository</a></li>
+        <li><a href="https://github.com/mao2009/oss-pce-cd-bios" rel="noopener noreferrer">oss-pce-cd-bios repository</a></li>
+        <li><a href={localePath(lang, '/projects/')}>All projects on this site</a></li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,81 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import StatusBadge from '../components/StatusBadge.astro';
+import { t } from '../i18n/ui';
+import { projects, getReleasedProjects } from '../data/projects';
+
+const lang = 'en';
+const released = getReleasedProjects();
+const noRelease = projects.filter((p) => !p.releaseUrl);
+---
+<BaseLayout title={t(lang, 'downloads.title')} description={t(lang, 'downloads.lead')} lang={lang}>
+  <div class="page-header">
+    <div class="container">
+      <p class="eyebrow">RePlayDevs</p>
+      <h1>{t(lang, 'downloads.title')}</h1>
+      <p class="lead">{t(lang, 'downloads.lead')}</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <h2 style="margin-top:0;">{t(lang, 'downloads.available')}</h2>
+      {released.length === 0 ? (
+        <p class="muted">{t(lang, 'downloads.none')}</p>
+      ) : (
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Project</th>
+                <th>Status</th>
+                <th>Release</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              {released.map((p) => (
+                <tr>
+                  <td><strong>{p.name}</strong></td>
+                  <td><StatusBadge status={p.status} label={p.statusLabel[lang]} /></td>
+                  <td><a href={p.releaseUrl} rel="noopener noreferrer">{t(lang, 'downloads.viewRelease')}</a></td>
+                  <td>{p.summary[lang]}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+      <p class="small muted" style="margin-top:1rem;">This site links to official project release pages. It does not host ROM/BIOS images or copyrighted game content.</p>
+    </div>
+  </section>
+
+  <section class="section section-muted">
+    <div class="container">
+      <h2 style="margin-top:0;">{t(lang, 'downloads.inDev')}</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Project</th>
+              <th>Status</th>
+              <th>What to do now</th>
+            </tr>
+          </thead>
+          <tbody>
+            {noRelease.map((p) => (
+              <tr>
+                <td><strong>{p.name}</strong></td>
+                <td><StatusBadge status={p.status} label={p.statusLabel[lang]} /></td>
+                <td>
+                  {p.releaseNote ? p.releaseNote[lang] : t(lang, 'downloads.sourceOnly')}{' '}
+                  <a href={p.repoUrl} rel="noopener noreferrer">{t(lang, 'downloads.viewRepo')}</a>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { t, localePath } from '../../i18n/ui';
+
+const lang = 'ja';
+---
+<BaseLayout title={t(lang, 'contributing.title')} description={t(lang, 'contributing.lead')} lang={lang}>
+  <div class="page-header">
+    <div class="container">
+      <p class="eyebrow">RePlayDevs</p>
+      <h1>{t(lang, 'contributing.title')}</h1>
+      <p class="lead">{t(lang, 'contributing.lead')}</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container prose">
+      <h2>貢献の方法</h2>
+      <ul>
+        <li><strong>コード:</strong> 対象リポジトリで、小さく焦点を絞った修正や機能追加。</li>
+        <li><strong>テスト:</strong> エミュレーターや実機でビルド・実行し、環境情報付きで範囲を明確にした結果を報告。</li>
+        <li><strong>ドキュメント:</strong> ビルド手順、トラブルシュート、ステータス記述の改善。</li>
+        <li><strong>Issue:</strong> 再現手順、ログ、期待結果/実際の結果を添えてバグを報告。</li>
+      </ul>
+
+      <h2>貢献前の確認</h2>
+      <ul>
+        <li>対象リポジトリのREADME、ライセンス、貢献に関する注意書きを確認してください。</li>
+        <li>変更は小さく、検証可能にしてください。</li>
+        <li>プロプライエタリなBIOSコード、著作権のあるゲーム資産、出自が不明確な素材は提出しないでください。</li>
+        <li>互換性報告では環境を明記し、未検証の結果は未検証として扱ってください。</li>
+      </ul>
+
+      <h2>クリーンルーム / 出自に関する期待</h2>
+      <p>特にBIOS置き換えプロジェクトでは、出自の境界を慎重に扱う必要があります。プロプライエタリコードや、プロプライエタリBIOSの逆アセンブル結果を貢献に含めないでください。判断に迷う場合は、コードを書く前にIssueで方針を相談してください。</p>
+
+      <h2>ライセンスについて</h2>
+      <p>プロジェクトごとにライセンスは異なります。このサイトに掲載している関連プロジェクトの多くはMITですが、<strong>RePlay3DOのライセンスは未選定</strong>（検討中）です。コードを貢献・再利用する前に、リポジトリのライセンスを確認してください。</p>
+      <p>関連: <a href={localePath(lang, '/license/')}>ライセンスページ</a></p>
+
+      <h2>参加先</h2>
+      <ul>
+        <li><a href="https://github.com/mao2009/oss-3do-bios" rel="noopener noreferrer">oss-3do-bios リポジトリ</a></li>
+        <li><a href="https://github.com/mao2009/RePlay3DO" rel="noopener noreferrer">RePlay3DO リポジトリ</a></li>
+        <li><a href="https://github.com/mao2009/oss-pce-cd-bios" rel="noopener noreferrer">oss-pce-cd-bios リポジトリ</a></li>
+        <li><a href={localePath(lang, '/projects/')}>このサイトのプロジェクト一覧</a></li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

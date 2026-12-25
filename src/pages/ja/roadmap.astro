@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { t } from '../../i18n/ui';
+
+const lang = 'ja';
+---
+<BaseLayout title={t(lang, 'roadmap.title')} description={t(lang, 'roadmap.lead')} lang={lang}>
+  <div class="page-header">
+    <div class="container">
+      <p class="eyebrow">RePlayDevs</p>
+      <h1>{t(lang, 'roadmap.title')}</h1>
+      <p class="lead">{t(lang, 'roadmap.lead')}</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container prose">
+      <div class="notice notice-info">
+        <p><strong>{t(lang, 'roadmap.note')}</strong></p>
+      </div>
+
+      <h2>注力領域</h2>
+
+      <h3>oss-3do-bios: 安定化と検証</h3>
+      <ul>
+        <li>スコープを絞った検証可能な単位で、ブートや互換性の挙動を改善する。</li>
+        <li>文書化された検証を広げる（まずはエミュレーター環境。実機は検証できた場合のみ）。</li>
+        <li>セーブ/ロード/NVRAM、ディスク交換、メニューナビゲーションなど未検証領域を明確にする。</li>
+      </ul>
+
+      <h3>RePlay3DO: エミュレーター本体の前進</h3>
+      <ul>
+        <li>Rustによる初期エミュレーター開発を継続する。</li>
+        <li>再現可能なテストケースと正直なステータス報告で進捗を測える。</li>
+        <li>プロジェクト基準を満たしたときにのみリリースを公開する。</li>
+      </ul>
+
+      <h3>PC Engine CD BIOS研究</h3>
+      <ul>
+        <li>oss-pce-cd-biosの実験的な作業を、ABI/挙動の慎重な検証とともに継続する。</li>
+        <li>プロジェクト基準を満たすまでリリースはブロックしたままにする。</li>
+      </ul>
+
+      <h3>ツールとフォーマット</h3>
+      <ul>
+        <li>OpenDumperやBiosDevKitなど関連ツールを有用な範囲で保守・改善する。</li>
+        <li>ZMDのドラフト/仕様作業は、批准されない限りドラフトとして明確に扱う。</li>
+      </ul>
+
+      <h3>ドキュメントとコミュニティ</h3>
+      <ul>
+        <li>ビルド手順、テスト報告、貢献ガイドを改善する。</li>
+        <li>主張の検証と結果の再現をしやすくする。</li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

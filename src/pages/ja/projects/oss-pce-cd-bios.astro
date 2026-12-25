@@ -1,0 +1,103 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import StatusBadge from '../../../components/StatusBadge.astro';
+import { t, localePath } from '../../../i18n/ui';
+import { getProject } from '../../../data/projects';
+
+const lang = 'ja';
+const p = getProject('oss-pce-cd-bios')!;
+---
+<BaseLayout
+  title="oss-pce-cd-bios"
+  description="PC Engine CD BIOS置き換えプロジェクト（WIP/実験的）。まだ実用的な置き換えではありません。リリースはブロック中。"
+  lang={lang}
+>
+  <div class="page-header">
+    <div class="container">
+      <p class="eyebrow"><a href={localePath(lang, '/projects/')} style="color:inherit;">{t(lang, 'project.back')}</a> / RePlay</p>
+      <h1>oss-pce-cd-bios</h1>
+      <p class="lead">PC Engine CD BIOSの置き換えを目指すプロジェクトです。現在は実験的なWIP段階で、実用的な置き換えではありません。</p>
+      <div class="project-hero-meta">
+        <StatusBadge status={p.status} label={p.statusLabel[lang]} />
+        <span class="muted"><strong>{t(lang, 'project.license')}:</strong> {p.license}</span>
+        <span class="muted"><strong>{t(lang, 'project.languages')}:</strong> {p.languages.join(', ')}</span>
+        <span class="muted"><strong>{t(lang, 'project.lastVerified')}:</strong> {p.lastVerified}</span>
+      </div>
+      <div class="project-links">
+        <a href={p.repoUrl} rel="noopener noreferrer">{t(lang, 'project.repo')}</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <section class="project-section">
+      <h2>概要</h2>
+      <div class="prose">
+        <p><strong>oss-pce-cd-bios</strong> は、PC Engine CD BIOSの置き換えを目指すオープンソースの取り組みです。RePlayシリーズの一部ですが、現時点では<strong>実験的 / WIP</strong>です。</p>
+        <div class="notice notice-warn">
+          <p><strong>まだ実用的なBIOS置き換えではありません。</strong>このプロジェクトはリリース可能な状態に達していません。元のBIOSのドロップイン置き換えとして扱わないでください。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <h2>現在の状況（範囲付き）</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>項目</th><th>状態</th><th>メモ</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>プロジェクト段階</td>
+              <td><span class="status-pill status-observed">WIP / 実験的</span></td>
+              <td>開発中。リリース準備は未完了。</td>
+            </tr>
+            <tr>
+              <td>DEVルーチン</td>
+              <td><span class="status-pill status-observed">33/81</span></td>
+              <td>プロジェクト報告の開発ルーチンカバレッジ。</td>
+            </tr>
+            <tr>
+              <td>参照ABI検証</td>
+              <td><span class="status-pill status-observed">0/81</span></td>
+              <td>プロジェクト報告の参照ABI検証数。</td>
+            </tr>
+            <tr>
+              <td>市販タイトル画面</td>
+              <td><span class="status-pill status-unverified">未観測</span></td>
+              <td>市販タイトル画面は未観測（G5_OBSERVED=false）。</td>
+            </tr>
+            <tr>
+              <td>リリース</td>
+              <td><span class="status-pill status-unverified">ブロック中</span></td>
+              <td>プロジェクト基準によりリリースはブロックされています。</td>
+            </tr>
+            <tr>
+              <td>実用的なBIOS置き換え</td>
+              <td><span class="status-pill status-unverified">不可</span></td>
+              <td>現時点では実用的な置き換えではありません。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted">公開されているプロジェクト情報に基づく状況です。最終確認: {p.lastVerified}。</p>
+    </section>
+
+    <section class="project-section">
+      <h2>ライセンス</h2>
+      <div class="prose">
+        <p>MIT（リポジトリを参照）。</p>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <h2>リンク</h2>
+      <div class="prose">
+        <ul>
+          <li><a href={p.repoUrl} rel="noopener noreferrer">GitHubリポジトリ</a></li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

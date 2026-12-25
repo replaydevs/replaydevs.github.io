@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="ogTitle ogDesc">
+  <title id="ogTitle">RePlayDevs</title>
+  <desc id="ogDesc">Preserve. Rebuild. RePlay. Open-source technology for the future of retro gaming.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#121822" />
+      <stop offset="100%" stop-color="#1a2435" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5a9af0" />
+      <stop offset="100%" stop-color="#2f6fd0" />
+    </linearGradient>
+    <linearGradient id="soft" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#9fd0ff" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#4f8fe8" stop-opacity="0.05" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)" />
+  <!-- subtle grid -->
+  <g stroke="#ffffff" stroke-opacity="0.04" stroke-width="1">
+    <line x1="0" y1="157" x2="1200" y2="157" />
+    <line x1="0" y1="315" x2="1200" y2="315" />
+    <line x1="0" y1="472" x2="1200" y2="472" />
+    <line x1="300" y1="0" x2="300" y2="630" />
+    <line x1="600" y1="0" x2="600" y2="630" />
+    <line x1="900" y1="0" x2="900" y2="630" />
+  </g>
+  <!-- decorative circles -->
+  <circle cx="940" cy="315" r="210" fill="none" stroke="#5a9af0" stroke-opacity="0.18" stroke-width="1.5" />
+  <circle cx="940" cy="315" r="150" fill="none" stroke="#5a9af0" stroke-opacity="0.18" stroke-width="1.5" />
+  <circle cx="940" cy="315" r="88" fill="url(#soft)" stroke="#5a9af0" stroke-opacity="0.5" stroke-width="1.5" />
+  <polygon points="918,285 918,345 968,315" fill="url(#accent)" />
+  <circle cx="1090" cy="315" r="10" fill="#5a9af0" fill-opacity="0.8" />
+  <circle cx="790" cy="315" r="6" fill="#9fd0ff" fill-opacity="0.6" />
+  <circle cx="1015" cy="185" r="6" fill="#9fd0ff" fill-opacity="0.6" />
+  <circle cx="865" cy="445" r="6" fill="#9fd0ff" fill-opacity="0.6" />
+  <line x1="968" y1="315" x2="1078" y2="315" stroke="#5a9af0" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.6" />
+
+  <!-- logo mark -->
+  <g transform="translate(100,140)">
+    <rect x="0" y="0" width="84" height="84" rx="22" fill="url(#accent)" />
+    <path d="M28 23 L28 61 L38 61 L38 46 L46 46 L56 61 L68 61 L56.5 44.5 C62 41.8 65.5 36.5 65.5 30.5 C65.5 21.8 59.5 17 49.5 17 L28 23 Z M38 26 L48.5 24 C53 24 56 26.8 56 31 C56 35.8 52.5 38.5 47 38.5 L38 38.5 Z" fill="#ffffff" fill-opacity="0.96" />
+    <path d="M20 64 L64 64" stroke="#9fd0ff" stroke-width="3" stroke-linecap="round" opacity="0.9" />
+    <polygon points="44,67 52,75 44,75" fill="#9fd0ff" opacity="0.9" />
+  </g>
+
+  <!-- wordmark -->
+  <text x="204" y="196" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="56" font-weight="700" fill="#f0f3f7">Re</text>
+  <text x="274" y="196" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="56" font-weight="700" fill="#f0f3f7">PlayDevs</text>
+
+  <!-- tagline -->
+  <text x="100" y="290" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="40" font-weight="600" fill="#dce6f5">Preserve. Rebuild. RePlay.</text>
+
+  <!-- sub -->
+  <text x="100" y="345" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="24" fill="#a8b8cc">Open-source technology for the future of retro gaming.</text>
+
+  <!-- footer line -->
+  <text x="100" y="520" font-family="ui-monospace, 'SFMono-Regular', Consolas, monospace" font-size="16" fill="#7f93ab">replaydevs.github.io</text>
+  <text x="100" y="548" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#6f8299">Original open-source implementations. No copyrighted game assets.</text>
+</svg>
