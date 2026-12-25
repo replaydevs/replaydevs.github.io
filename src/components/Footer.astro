@@ -1,0 +1,73 @@
+---
+import { t, localePath } from '../i18n/ui';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand" aria-label={t(lang, 'site.name')}>
+          <svg class="brand-mark" viewBox="0 0 64 64" width="36" height="36" role="img" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="logo-g1-footer" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#4f8fe8" />
+                <stop offset="100%" stop-color="#1f5fbf" />
+              </linearGradient>
+            </defs>
+            <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#logo-g1-footer)" />
+            <path d="M22 18 L22 46 L30 46 L30 35 L36 35 L43 46 L52 46 L43.5 33.5 C47.5 31.5 50 27.5 50 23 C50 16.5 45.5 13 38 13 L22 18 Z M30 20 L37 18.5 C40.5 18.5 42.5 20.5 42.5 23.5 C42.5 27 40 29 36 29 L30 29 Z" fill="#ffffff" fill-opacity="0.96" />
+            <path d="M16 48 L48 48" stroke="#9fd0ff" stroke-width="2.5" stroke-linecap="round" opacity="0.9" />
+            <polygon points="33,50 39,56 33,56" fill="#9fd0ff" opacity="0.9" />
+          </svg>
+          <span class="brand-wordmark"><span class="brand-re">Re</span>PlayDevs</span>
+        </div>
+        <p>{t(lang, 'footer.tagline')}</p>
+        <p class="small muted" style="margin-top:0.75rem;">{t(lang, 'footer.note')}</p>
+      </div>
+
+      <div class="footer-col">
+        <h2>{t(lang, 'footer.sections')}</h2>
+        <ul>
+          <li><a href={localePath(lang, '/')}>{t(lang, 'nav.home')}</a></li>
+          <li><a href={localePath(lang, '/projects/')}>{t(lang, 'nav.projects')}</a></li>
+          <li><a href={localePath(lang, '/downloads/')}>{t(lang, 'nav.downloads')}</a></li>
+          <li><a href={localePath(lang, '/compatibility/')}>{t(lang, 'nav.compatibility')}</a></li>
+          <li><a href={localePath(lang, '/news/')}>{t(lang, 'nav.news')}</a></li>
+          <li><a href={localePath(lang, '/roadmap/')}>{t(lang, 'nav.roadmap')}</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2>{t(lang, 'footer.projects')}</h2>
+        <ul>
+          <li><a href={localePath(lang, '/projects/oss-3do-bios/')}>oss-3do-bios</a></li>
+          <li><a href={localePath(lang, '/projects/replay3do/')}>RePlay3DO</a></li>
+          <li><a href={localePath(lang, '/projects/oss-pce-cd-bios/')}>oss-pce-cd-bios</a></li>
+          <li><a href={localePath(lang, '/projects/related/')}>{t(lang, 'projects.related')}</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2>{t(lang, 'footer.community')}</h2>
+        <ul>
+          <li><a href={localePath(lang, '/about/')}>{t(lang, 'nav.about')}</a></li>
+          <li><a href={localePath(lang, '/contributing/')}>{t(lang, 'nav.contributing')}</a></li>
+          <li><a href={localePath(lang, '/license/')}>{t(lang, 'nav.license')}</a></li>
+          <li><a href="https://github.com/mao2009/RePlay3DO" rel="noopener noreferrer">GitHub (RePlay3DO)</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© {year} RePlayDevs. {lang === 'ja' ? 'サイトのソースコードはMITライセンスです。' : 'Site source code is MIT licensed.'}</p>
+      <p>{lang === 'ja' ? 'ロゴは暫定的なオリジナルマークです。' : 'Logo is a provisional original mark.'}</p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { t, localePath } from '../../i18n/ui';
+
+const lang = 'ja';
+---
+<BaseLayout title={t(lang, 'notFound.title')} description={t(lang, 'notFound.body')} lang={lang} noindex={true}>
+  <section class="section">
+    <div class="container prose" style="padding-top:2rem; padding-bottom:2rem;">
+      <p class="eyebrow">404</p>
+      <h1>{t(lang, 'notFound.title')}</h1>
+      <p class="lead">{t(lang, 'notFound.body')}</p>
+      <p>
+        <a class="btn btn-primary" href={localePath('ja', '/')}>{t('ja', 'notFound.home')}</a>
+        {' '}
+        <a class="btn btn-secondary" href={localePath('en', '/')} style="margin-left:0.5rem;">{t('en', 'notFound.home')}</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>

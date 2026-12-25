@@ -1,0 +1,168 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StatusBadge from '../../components/StatusBadge.astro';
+import { t, localePath } from '../../i18n/ui';
+import { getProject } from '../../data/projects';
+
+const lang = 'en';
+const p = getProject('oss-3do-bios')!;
+---
+<BaseLayout
+  title="oss-3do-bios"
+  description="An independent, MIT-licensed 3DO boot ROM. Not OS/Portfolio. No RSA gate by design. No proprietary BIOS included."
+  lang={lang}
+>
+  <div class="page-header">
+    <div class="container">
+      <p class="eyebrow"><a href={localePath(lang, '/projects/')} style="color:inherit;">{t(lang, 'project.back')}</a> / RePlay</p>
+      <h1>oss-3do-bios</h1>
+      <p class="lead">An independent, open-source boot ROM for the 3DO. Built to make 3DO software runnable without relying on a proprietary BIOS.</p>
+      <div class="project-hero-meta">
+        <StatusBadge status={p.status} label={p.statusLabel[lang]} />
+        <span class="muted"><strong>{t(lang, 'project.license')}:</strong> {p.license}</span>
+        <span class="muted"><strong>{t(lang, 'project.languages')}:</strong> {p.languages.join(', ')}</span>
+        <span class="muted"><strong>{t(lang, 'project.lastVerified')}:</strong> {p.lastVerified}</span>
+      </div>
+      <div class="project-links">
+        <a href={p.repoUrl} rel="noopener noreferrer">{t(lang, 'project.repo')}</a>
+        <a href="https://github.com/mao2009/oss-3do-bios/blob/main/docs/STATUS.md" rel="noopener noreferrer">Status (STATUS.md)</a>
+        <a href="https://github.com/mao2009/oss-3do-bios/blob/main/docs/" rel="noopener noreferrer">Docs</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <section class="project-section">
+      <h2>What this means for users</h2>
+      <div class="prose">
+        <p>The 3DO is a classic platform, but running it today often depends on proprietary system software. <strong>oss-3do-bios</strong> is an independent boot ROM project that aims to provide an open alternative.</p>
+        <ul class="value-list">
+          <li><strong>No proprietary BIOS required.</strong> This project does not include or distribute proprietary BIOS code.</li>
+          <li><strong>Open source (MIT).</strong> You can read the source, build it, and contribute.</li>
+          <li><strong>No RSA gate by design.</strong> The boot ROM is designed without the original RSA gate.</li>
+          <li><strong>Honest status.</strong> We report what has been observed and what has not been verified yet.</li>
+        </ul>
+        <div class="notice notice-info">
+          <p><strong>This site does not distribute ROM images or copyrighted game content.</strong> If you want to try it, build from source using the repository instructions.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <h2>What it is (and is not)</h2>
+      <div class="prose">
+        <ul>
+          <li><strong>It is:</strong> an independent 3DO boot ROM implementation.</li>
+          <li><strong>It is not:</strong> OS/Portfolio. It is not a copy of the original 3DO BIOS.</li>
+          <li><strong>Proprietary code:</strong> not included.</li>
+          <li><strong>License:</strong> MIT (see the repository).</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <h2>Observed status (scoped)</h2>
+      <p class="muted" style="max-width:52rem;">The statements below are scoped to the environments noted. They are not general compatibility claims. “Not verified” means it has not been confirmed.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Status</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Builds 1MiB ROM</td>
+              <td><span class="status-pill status-verified">Verified</span></td>
+              <td>Builds from source (per project STATUS.md, 2026-12-23).</td>
+            </tr>
+            <tr>
+              <td>CD boot</td>
+              <td><span class="status-pill status-verified">Verified</span></td>
+              <td>Observed in project testing (per STATUS.md).</td>
+            </tr>
+            <tr>
+              <td>Disc OS boots to shell (5DO)</td>
+              <td><span class="status-pill status-observed">Observed</span></td>
+              <td>Observed on 5DO (emulator environment reported by project).</td>
+            </tr>
+            <tr>
+              <td>GAME-A-DISC-01 opening scene (5DO)</td>
+              <td><span class="status-pill status-observed">Observed</span></td>
+              <td>Opening scene observed on 5DO (15k frames, per STATUS.md).</td>
+            </tr>
+            <tr>
+              <td>Splash on 5DO</td>
+              <td><span class="status-pill status-observed">Observed</span></td>
+              <td>Observed on 5DO (per STATUS.md).</td>
+            </tr>
+            <tr>
+              <td>Real hardware</td>
+              <td><span class="status-pill status-unverified">Not verified</span></td>
+              <td>HARDWARE_UNVERIFIED. No real-hardware claim is made.</td>
+            </tr>
+            <tr>
+              <td>Save / load / NVRAM</td>
+              <td><span class="status-pill status-unverified">Not verified</span></td>
+              <td>Not confirmed.</td>
+            </tr>
+            <tr>
+              <td>Disc-swap continuation</td>
+              <td><span class="status-pill status-unverified">Not verified</span></td>
+              <td>Not confirmed.</td>
+            </tr>
+            <tr>
+              <td>Menu navigation</td>
+              <td><span class="status-pill status-unverified">Not verified</span></td>
+              <td>Not confirmed.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted">Source: <a href="https://github.com/mao2009/oss-3do-bios/blob/main/docs/STATUS.md" rel="noopener noreferrer">oss-3do-bios STATUS.md</a> (project-reported). Last verified on this site: {p.lastVerified}.</p>
+    </section>
+
+    <section class="project-section">
+      <h2>Technical overview</h2>
+      <div class="prose">
+        <p>oss-3do-bios is a boot ROM implementation for the 3DO platform. It targets the 1MiB ROM layout and is built using an ARM bare-metal toolchain.</p>
+        <dl class="dl-meta">
+          <dt>Target</dt>
+          <dd>3DO boot ROM (1MiB)</dd>
+          <dt>Toolchain</dt>
+          <dd><code>arm-none-eabi-gcc</code>, <code>make</code></dd>
+          <dt>Languages</dt>
+          <dd>C, Assembly</dd>
+          <dt>License</dt>
+          <dd>MIT</dd>
+          <dt>Design note</dt>
+          <dd>No RSA gate by design (independent implementation)</dd>
+        </dl>
+        <p>For build steps, architecture notes, and current test status, see the repository documentation:</p>
+        <ul>
+          <li><a href="https://github.com/mao2009/oss-3do-bios" rel="noopener noreferrer">Repository (README)</a></li>
+          <li><a href="https://github.com/mao2009/oss-3do-bios/blob/main/docs/" rel="noopener noreferrer">docs/</a></li>
+          <li><a href="https://github.com/mao2009/oss-3do-bios/blob/main/docs/STATUS.md" rel="noopener noreferrer">STATUS.md</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <h2>Provenance & safety</h2>
+      <div class="prose">
+        <p>This project is an independent, clean-room-oriented implementation. It is <strong>not</strong> derived from the original 3DO BIOS and does not include proprietary BIOS code. No copyrighted game assets are distributed by this project or by this website.</p>
+        <p>If you find a provenance or licensing concern, please report it in the project's repository issues.</p>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <h2>Get involved</h2>
+      <div class="prose">
+        <p>Useful contributions include build/boot testing on emulators, documentation improvements, and carefully scoped code fixes. Real-hardware testing reports are valuable, but please label them clearly as unverified unless reproducible evidence is provided.</p>
+        <p><a class="btn btn-secondary" href={localePath(lang, '/contributing/')}>{t(lang, 'home.join.cta')}</a></p>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

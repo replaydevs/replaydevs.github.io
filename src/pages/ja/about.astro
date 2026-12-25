@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { t, localePath } from '../../i18n/ui';
+
+const lang = 'ja';
+---
+<BaseLayout title={t(lang, 'about.title')} description={t(lang, 'about.lead')} lang={lang}>
+  <div class="page-header">
+    <div class="container">
+      <p class="eyebrow">RePlayDevs</p>
+      <h1>{t(lang, 'about.title')}</h1>
+      <p class="lead">{t(lang, 'about.lead')}</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container prose">
+      <h2>ミッション</h2>
+      <p>RePlayDevsは、レトロゲームの未来のために独自のオープンソース技術を作ります。古いソフトを動かすことだけでなく、クラシックプラットフォームを理解でき、保存でき、オープンなツールで再構築できる状態にすることを重視しています。</p>
+
+      <h2>作っているもの</h2>
+      <ul>
+        <li><strong>RePlayシリーズ:</strong> クラシックプラットフォーム向けの独自再実装（エミュレーター、BIOS置き換え、関連コンポーネント）。</li>
+        <li><strong>ツール:</strong> 保存・開発・テストを支援するユーティリティ。</li>
+        <li><strong>仕様とフォーマット:</strong> エコシステムに役立つオープンなドキュメントやドラフト仕様。</li>
+      </ul>
+
+      <h2>方針</h2>
+      <ul>
+        <li><strong>オープンソース。</strong>コードとドキュメントは、読めて、ビルドできて、再利用できること。</li>
+        <li><strong>正直なステータス。</strong>確認済み・観測済み・未検証を区別します。誤った互換性主張は行いません。</li>
+        <li><strong>クリーンルーム志向。</strong>プロプライエタリなBIOSコードや著作権のあるゲーム資産を避けます。</li>
+        <li><strong>敬意ある保存。</strong>レトロプラットフォームには、丁寧な技術的取り組みと明確な出自が必要です。</li>
+      </ul>
+
+      <h2>RePlayシリーズ</h2>
+      <p>RePlayは再実装シリーズの名称です。現在公開されているプロジェクトには、<a href={localePath(lang, '/projects/replay3do/')}>RePlay3DO</a>、<a href={localePath(lang, '/projects/oss-3do-bios/')}>oss-3do-bios</a>、<a href={localePath(lang, '/projects/oss-pce-cd-bios/')}>oss-pce-cd-bios</a> があります。</p>
+
+      <h2>プロジェクトの公開場所</h2>
+      <p>公開ソースリポジトリは各プロジェクトページからリンクしています。このサイトは公開され検証可能な情報のみを掲載し、著作権のあるゲーム資産やプロプライエタリBIOSイメージを配布しません。</p>
+
+      <h2>名称とマーク</h2>
+      <p><strong>RePlayDevs</strong> と RePlay シリーズ名は、この取り組みのプロジェクト名として使用しています。サイトのロゴは暫定的なオリジナルマークであり、変更される可能性があります。</p>
+    </div>
+  </section>
+</BaseLayout>

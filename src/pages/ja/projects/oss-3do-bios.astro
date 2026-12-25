@@ -1,0 +1,168 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import StatusBadge from '../../../components/StatusBadge.astro';
+import { t, localePath } from '../../../i18n/ui';
+import { getProject } from '../../../data/projects';
+
+const lang = 'ja';
+const p = getProject('oss-3do-bios')!;
+---
+<BaseLayout
+  title="oss-3do-bios"
+  description="独立して実装されたMITライセンスの3DOブートROM。OS/Portfolioではなく、設計上RSAゲートなし。プロプライエタリBIOSは同梱しません。"
+  lang={lang}
+>
+  <div class="page-header">
+    <div class="container">
+      <p class="eyebrow"><a href={localePath(lang, '/projects/')} style="color:inherit;">{t(lang, 'project.back')}</a> / RePlay</p>
+      <h1>oss-3do-bios</h1>
+      <p class="lead">3DO向けの独立したオープンソース・ブートROM。プロプライエタリBIOSに依存せずに3DOソフトを動かすことを目指しています。</p>
+      <div class="project-hero-meta">
+        <StatusBadge status={p.status} label={p.statusLabel[lang]} />
+        <span class="muted"><strong>{t(lang, 'project.license')}:</strong> {p.license}</span>
+        <span class="muted"><strong>{t(lang, 'project.languages')}:</strong> {p.languages.join(', ')}</span>
+        <span class="muted"><strong>{t(lang, 'project.lastVerified')}:</strong> {p.lastVerified}</span>
+      </div>
+      <div class="project-links">
+        <a href={p.repoUrl} rel="noopener noreferrer">{t(lang, 'project.repo')}</a>
+        <a href="https://github.com/mao2009/oss-3do-bios/blob/main/docs/STATUS.md" rel="noopener noreferrer">ステータス（STATUS.md）</a>
+        <a href="https://github.com/mao2009/oss-3do-bios/blob/main/docs/" rel="noopener noreferrer">ドキュメント</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <section class="project-section">
+      <h2>ユーザーにとっての意味</h2>
+      <div class="prose">
+        <p>3DOは魅力的なクラシックプラットフォームですが、今日動かすにはプロプライエタリなシステムソフトウェアに依存しがちです。<strong>oss-3do-bios</strong> は、その代替となるオープンなブートROMを目指す独立プロジェクトです。</p>
+        <ul class="value-list">
+          <li><strong>プロプライエタリBIOSが不要。</strong>このプロジェクトはプロプライエタリなBIOSコードを含まず、配布もしません。</li>
+          <li><strong>オープンソース（MIT）。</strong>ソースを読み、ビルドし、貢献できます。</li>
+          <li><strong>設計上RSAゲートなし。</strong>元のRSAゲートを持たない設計です。</li>
+          <li><strong>正直なステータス報告。</strong>観測できたことと、まだ未検証なことを分けて報告します。</li>
+        </ul>
+        <div class="notice notice-info">
+          <p><strong>このサイトはROMイメージや著作権のあるゲームコンテンツを配布しません。</strong>試す場合は、リポジトリの手順に従ってソースからビルドしてください。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <h2>これは何か（何ではないか）</h2>
+      <div class="prose">
+        <ul>
+          <li><strong>これは：</strong>独立して実装された3DOブートROMです。</li>
+          <li><strong>これは違います：</strong>OS/Portfolioではありません。元の3DO BIOSのコピーでもありません。</li>
+          <li><strong>プロプライエタリコード：</strong>含みません。</li>
+          <li><strong>ライセンス：</strong>MIT（リポジトリを参照）。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <h2>観測されたステータス（範囲付き）</h2>
+      <p class="muted" style="max-width:52rem;">以下は記載された環境における範囲付きの報告です。一般的な互換性を主張するものではありません。「未検証」は失敗ではなく、まだ確認していないことを意味します。</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>項目</th>
+              <th>状態</th>
+              <th>メモ</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1MiB ROMのビルド</td>
+              <td><span class="status-pill status-verified">確認済み</span></td>
+              <td>ソースからビルド可能（プロジェクトのSTATUS.md、2026-12-23時点）。</td>
+            </tr>
+            <tr>
+              <td>CDブート</td>
+              <td><span class="status-pill status-verified">確認済み</span></td>
+              <td>プロジェクトのテストで観測（STATUS.md）。</td>
+            </tr>
+            <tr>
+              <td>Disc OSがシェルまで起動（5DO）</td>
+              <td><span class="status-pill status-observed">観測</span></td>
+              <td>5DO（プロジェクトが報告しているエミュレーター環境）で観測。</td>
+            </tr>
+            <tr>
+              <td>GAME-A-DISC-01 オープニングシーン（5DO）</td>
+              <td><span class="status-pill status-observed">観測</span></td>
+              <td>5DOでオープニングシーンを観測（15kフレーム、STATUS.md）。</td>
+            </tr>
+            <tr>
+              <td>5DOでスプラッシュ表示</td>
+              <td><span class="status-pill status-observed">観測</span></td>
+              <td>5DOで観測（STATUS.md）。</td>
+            </tr>
+            <tr>
+              <td>実機ハードウェア</td>
+              <td><span class="status-pill status-unverified">未検証</span></td>
+              <td>HARDWARE_UNVERIFIED。実機での動作は主張しません。</td>
+            </tr>
+            <tr>
+              <td>セーブ / ロード / NVRAM</td>
+              <td><span class="status-pill status-unverified">未検証</span></td>
+              <td>未確認。</td>
+            </tr>
+            <tr>
+              <td>ディスク交換の継続</td>
+              <td><span class="status-pill status-unverified">未検証</span></td>
+              <td>未確認。</td>
+            </tr>
+            <tr>
+              <td>メニューナビゲーション</td>
+              <td><span class="status-pill status-unverified">未検証</span></td>
+              <td>未確認。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted">出典: <a href="https://github.com/mao2009/oss-3do-bios/blob/main/docs/STATUS.md" rel="noopener noreferrer">oss-3do-bios STATUS.md</a>（プロジェクト報告）。このサイトでの最終確認: {p.lastVerified}。</p>
+    </section>
+
+    <section class="project-section">
+      <h2>技術概要</h2>
+      <div class="prose">
+        <p>oss-3do-biosは3DOプラットフォーム向けのブートROM実装です。1MiB ROMレイアウトを対象とし、ARMベアメタルツールチェーンでビルドします。</p>
+        <dl class="dl-meta">
+          <dt>対象</dt>
+          <dd>3DOブートROM（1MiB）</dd>
+          <dt>ツールチェーン</dt>
+          <dd><code>arm-none-eabi-gcc</code>、<code>make</code></dd>
+          <dt>言語</dt>
+          <dd>C、Assembly</dd>
+          <dt>ライセンス</dt>
+          <dd>MIT</dd>
+          <dt>設計メモ</dt>
+          <dd>設計上RSAゲートなし（独立実装）</dd>
+        </dl>
+        <p>ビルド手順、アーキテクチャのメモ、現在のテスト状況はリポジトリのドキュメントを参照してください。</p>
+        <ul>
+          <li><a href="https://github.com/mao2009/oss-3do-bios" rel="noopener noreferrer">リポジトリ（README）</a></li>
+          <li><a href="https://github.com/mao2009/oss-3do-bios/blob/main/docs/" rel="noopener noreferrer">docs/</a></li>
+          <li><a href="https://github.com/mao2009/oss-3do-bios/blob/main/docs/STATUS.md" rel="noopener noreferrer">STATUS.md</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <h2>出自と安全性</h2>
+      <div class="prose">
+        <p>このプロジェクトは独立したクリーンルーム志向の実装です。元の3DO BIOSから派生したものではなく、プロプライエタリなBIOSコードも含みません。このプロジェクトおよびこのウェブサイトは、著作権のあるゲーム資産を配布しません。</p>
+        <p>出自やライセンスに関する懸念を見つけた場合は、プロジェクトのリポジトリIssueで報告してください。</p>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <h2>参加する</h2>
+      <div class="prose">
+        <p>エミュレーターでのビルド/起動テスト、ドキュメント改善、範囲を絞ったコード修正などが有用な貢献です。実機テストの報告も価値がありますが、再現可能な証拠がない限り「未検証」として明記してください。</p>
+        <p><a class="btn btn-secondary" href={localePath(lang, '/contributing/')}>{t(lang, 'home.join.cta')}</a></p>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

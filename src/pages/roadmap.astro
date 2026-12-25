@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { t } from '../i18n/ui';
+
+const lang = 'en';
+---
+<BaseLayout title={t(lang, 'roadmap.title')} description={t(lang, 'roadmap.lead')} lang={lang}>
+  <div class="page-header">
+    <div class="container">
+      <p class="eyebrow">RePlayDevs</p>
+      <h1>{t(lang, 'roadmap.title')}</h1>
+      <p class="lead">{t(lang, 'roadmap.lead')}</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container prose">
+      <div class="notice notice-info">
+        <p><strong>{t(lang, 'roadmap.note')}</strong></p>
+      </div>
+
+      <h2>Focus areas</h2>
+
+      <h3>oss-3do-bios: stabilization and verification</h3>
+      <ul>
+        <li>Improve boot and compatibility behavior in scoped, testable steps.</li>
+        <li>Expand documented verification (emulator environments first; real hardware only when verified).</li>
+        <li>Clarify unverified areas such as save/load/NVRAM, disc swap, and menu navigation.</li>
+      </ul>
+
+      <h3>RePlay3DO: core emulator progress</h3>
+      <ul>
+        <li>Continue early emulator development in Rust.</li>
+        <li>Make progress measurable with reproducible test cases and honest status reporting.</li>
+        <li>Publish releases only when they meet project criteria.</li>
+      </ul>
+
+      <h3>PC Engine CD BIOS research</h3>
+      <ul>
+        <li>Continue experimental work on oss-pce-cd-bios with careful ABI/behavior verification.</li>
+        <li>Keep release blocked until project criteria are met.</li>
+      </ul>
+
+      <h3>Tools and formats</h3>
+      <ul>
+        <li>Maintain and improve related tools such as OpenDumper and BiosDevKit where useful.</li>
+        <li>Keep ZMD draft/spec work clearly labeled as draft unless ratified.</li>
+      </ul>
+
+      <h3>Documentation and community</h3>
+      <ul>
+        <li>Improve build docs, test reports, and contribution guidance.</li>
+        <li>Make it easier to verify claims and reproduce results.</li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

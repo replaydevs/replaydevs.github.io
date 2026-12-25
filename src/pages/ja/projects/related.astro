@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import StatusBadge from '../../../components/StatusBadge.astro';
+import { t, localePath } from '../../../i18n/ui';
+import { getRelatedProjects } from '../../../data/projects';
+
+const lang = 'ja';
+const related = getRelatedProjects();
+---
+<BaseLayout
+  title="関連プロジェクト"
+  description="RePlayDevsエコシステムに関連するオープンソースのツールと仕様。"
+  lang={lang}
+>
+  <div class="page-header">
+    <div class="container">
+      <p class="eyebrow"><a href={localePath(lang, '/projects/')} style="color:inherit;">{t(lang, 'project.back')}</a></p>
+      <h1>{t(lang, 'projects.related')}</h1>
+      <p class="lead">RePlayエコシステムに関連するオープンソースのツールや仕様です。透明性と実用性のために掲載していますが、明記されていない限りRePlay製品ラインの一部とは位置づけていません。</p>
+    </div>
+  </div>
+
+  <div class="container">
+    {related.map((p) => (
+      <section class="project-section" id={p.id}>
+        <div style="display:flex; gap:0.75rem; align-items:center; flex-wrap:wrap; margin-bottom:0.5rem;">
+          <h2 style="margin:0;">{p.name}</h2>
+          <StatusBadge status={p.status} label={p.statusLabel[lang]} />
+        </div>
+        <p>{p.summary[lang]}</p>
+        <dl class="dl-meta">
+          <dt>{t(lang, 'project.license')}</dt>
+          <dd>{p.license}</dd>
+          <dt>{t(lang, 'project.languages')}</dt>
+          <dd>{p.languages.join(', ')}</dd>
+          <dt>{t(lang, 'project.repo')}</dt>
+          <dd><a href={p.repoUrl} rel="noopener noreferrer">{p.repoUrl}</a></dd>
+          {p.releaseUrl && (
+            <>
+              <dt>{t(lang, 'project.release')}</dt>
+              <dd><a href={p.releaseUrl} rel="noopener noreferrer">{p.releaseUrl}</a></dd>
+            </>
+          )}
+          {p.releaseNote && (
+            <>
+              <dt>リリース状況</dt>
+              <dd>{p.releaseNote[lang]}</dd>
+            </>
+          )}
+          <dt>{t(lang, 'project.lastVerified')}</dt>
+          <dd>{p.lastVerified}</dd>
+        </dl>
+      </section>
+    ))}
+  </div>
+</BaseLayout>

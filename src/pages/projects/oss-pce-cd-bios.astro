@@ -1,0 +1,103 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StatusBadge from '../../components/StatusBadge.astro';
+import { t, localePath } from '../../i18n/ui';
+import { getProject } from '../../data/projects';
+
+const lang = 'en';
+const p = getProject('oss-pce-cd-bios')!;
+---
+<BaseLayout
+  title="oss-pce-cd-bios"
+  description="A PC Engine CD BIOS replacement (WIP/experimental). Not a usable replacement yet. Release blocked."
+  lang={lang}
+>
+  <div class="page-header">
+    <div class="container">
+      <p class="eyebrow"><a href={localePath(lang, '/projects/')} style="color:inherit;">{t(lang, 'project.back')}</a> / RePlay</p>
+      <h1>oss-pce-cd-bios</h1>
+      <p class="lead">A PC Engine CD BIOS replacement project. Work in progress and experimental — not a usable replacement at this time.</p>
+      <div class="project-hero-meta">
+        <StatusBadge status={p.status} label={p.statusLabel[lang]} />
+        <span class="muted"><strong>{t(lang, 'project.license')}:</strong> {p.license}</span>
+        <span class="muted"><strong>{t(lang, 'project.languages')}:</strong> {p.languages.join(', ')}</span>
+        <span class="muted"><strong>{t(lang, 'project.lastVerified')}:</strong> {p.lastVerified}</span>
+      </div>
+      <div class="project-links">
+        <a href={p.repoUrl} rel="noopener noreferrer">{t(lang, 'project.repo')}</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <section class="project-section">
+      <h2>Overview</h2>
+      <div class="prose">
+        <p><strong>oss-pce-cd-bios</strong> is an open-source effort to build a PC Engine CD BIOS replacement. It is part of the RePlay series, but it is currently <strong>experimental / work in progress</strong>.</p>
+        <div class="notice notice-warn">
+          <p><strong>Not a usable BIOS replacement yet.</strong> This project has not reached a release-ready state. Do not treat it as a drop-in replacement for the original BIOS.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <h2>Current status (scoped)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Item</th><th>Status</th><th>Notes</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Project stage</td>
+              <td><span class="status-pill status-observed">WIP / experimental</span></td>
+              <td>Active development; not release-ready.</td>
+            </tr>
+            <tr>
+              <td>DEV routines</td>
+              <td><span class="status-pill status-observed">33/81</span></td>
+              <td>Project-reported development routine coverage.</td>
+            </tr>
+            <tr>
+              <td>Reference ABI verified</td>
+              <td><span class="status-pill status-observed">0/81</span></td>
+              <td>Project-reported reference ABI verification count.</td>
+            </tr>
+            <tr>
+              <td>Retail title screen</td>
+              <td><span class="status-pill status-unverified">Not observed</span></td>
+              <td>No retail title screen observed (G5_OBSERVED=false).</td>
+            </tr>
+            <tr>
+              <td>Release</td>
+              <td><span class="status-pill status-unverified">Blocked</span></td>
+              <td>Release is blocked by project criteria.</td>
+            </tr>
+            <tr>
+              <td>Usable BIOS replacement</td>
+              <td><span class="status-pill status-unverified">No</span></td>
+              <td>Not a usable replacement at this time.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted">Status reflects publicly available project information. Last verified: {p.lastVerified}.</p>
+    </section>
+
+    <section class="project-section">
+      <h2>License</h2>
+      <div class="prose">
+        <p>MIT (see the repository).</p>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <h2>Links</h2>
+      <div class="prose">
+        <ul>
+          <li><a href={p.repoUrl} rel="noopener noreferrer">GitHub repository</a></li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

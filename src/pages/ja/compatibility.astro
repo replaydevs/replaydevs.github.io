@@ -1,0 +1,112 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { t, localePath } from '../../i18n/ui';
+
+const lang = 'ja';
+---
+<BaseLayout title={t(lang, 'compat.title')} description={t(lang, 'compat.lead')} lang={lang}>
+  <div class="page-header">
+    <div class="container">
+      <p class="eyebrow">RePlayDevs</p>
+      <h1>{t(lang, 'compat.title')}</h1>
+      <p class="lead">{t(lang, 'compat.lead')}</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <h2 style="margin-top:0;">{t(lang, 'compat.levels.title')}</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>レベル</th><th>意味</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="status-pill status-unverified">未検証</span></td>
+              <td>{t(lang, 'compat.levels.unverified.desc')}</td>
+            </tr>
+            <tr>
+              <td><span class="status-pill status-observed">ビルド確認</span></td>
+              <td>{t(lang, 'compat.levels.builds.desc')}</td>
+            </tr>
+            <tr>
+              <td><span class="status-pill status-observed">起動/観測</span></td>
+              <td>{t(lang, 'compat.levels.boots.desc')}</td>
+            </tr>
+            <tr>
+              <td><span class="status-pill status-verified">限定的</span></td>
+              <td>{t(lang, 'compat.levels.limited.desc')}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="notice notice-info" style="margin-top:1rem;">
+        <p><strong>重要:</strong> 「起動/観測」は、記載された環境とテストケースに限定された結果です。一般的なゲーム互換性を意味しません。実機は明記されない限り未検証です。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-muted">
+    <div class="container">
+      <h2 style="margin-top:0;">{t(lang, 'compat.perProject')}</h2>
+
+      <article class="card" style="margin-bottom:1.25rem;">
+        <h3 style="margin-top:0;"><a href={localePath(lang, '/projects/oss-3do-bios/')}>oss-3do-bios</a></h3>
+        <p class="muted small">出典: プロジェクトのSTATUS.md（2026-12-23）。このサイトでの最終確認: 2026-12-25。</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>項目</th><th>状態</th><th>範囲 / メモ</th></tr></thead>
+            <tbody>
+              <tr><td>1MiB ROMのビルド</td><td><span class="status-pill status-verified">確認済み</span></td><td>ソースからビルド可能。</td></tr>
+              <tr><td>CDブート</td><td><span class="status-pill status-verified">確認済み</span></td><td>プロジェクトのテストで観測。</td></tr>
+              <tr><td>Disc OSがシェルまで起動</td><td><span class="status-pill status-observed">観測</span></td><td>5DOで観測。</td></tr>
+              <tr><td>GAME-A-DISC-01 オープニングシーン</td><td><span class="status-pill status-observed">観測</span></td><td>5DOで観測（15kフレーム）。</td></tr>
+              <tr><td>スプラッシュ</td><td><span class="status-pill status-observed">観測</span></td><td>5DOで観測。</td></tr>
+              <tr><td>実機ハードウェア</td><td><span class="status-pill status-unverified">未検証</span></td><td>HARDWARE_UNVERIFIED。</td></tr>
+              <tr><td>セーブ / ロード / NVRAM</td><td><span class="status-pill status-unverified">未検証</span></td><td>未確認。</td></tr>
+              <tr><td>ディスク交換の継続</td><td><span class="status-pill status-unverified">未検証</span></td><td>未確認。</td></tr>
+              <tr><td>メニューナビゲーション</td><td><span class="status-pill status-unverified">未検証</span></td><td>未確認。</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="card" style="margin-bottom:1.25rem;">
+        <h3 style="margin-top:0;"><a href={localePath(lang, '/projects/replay3do/')}>RePlay3DO</a></h3>
+        <p class="muted small">このサイトでの最終確認: 2026-12-25。</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>項目</th><th>状態</th><th>範囲 / メモ</th></tr></thead>
+            <tbody>
+              <tr><td>プロジェクト段階</td><td><span class="status-pill status-observed">初期アルファ</span></td><td>v0.1.0-alpha.1（リポジトリ報告）。</td></tr>
+              <tr><td>市販ゲームの起動</td><td><span class="status-pill status-unverified">未検証</span></td><td>市販ゲームの起動は確認されていません。</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="card" style="margin-bottom:1.25rem;">
+        <h3 style="margin-top:0;"><a href={localePath(lang, '/projects/oss-pce-cd-bios/')}>oss-pce-cd-bios</a></h3>
+        <p class="muted small">このサイトでの最終確認: 2026-12-25。</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>項目</th><th>状態</th><th>範囲 / メモ</th></tr></thead>
+            <tbody>
+              <tr><td>DEVルーチン</td><td><span class="status-pill status-observed">33/81</span></td><td>プロジェクト報告。</td></tr>
+              <tr><td>参照ABI検証</td><td><span class="status-pill status-observed">0/81</span></td><td>プロジェクト報告。</td></tr>
+              <tr><td>市販タイトル画面</td><td><span class="status-pill status-unverified">未観測</span></td><td>市販タイトル画面は未観測（G5_OBSERVED=false）。</td></tr>
+              <tr><td>実用的なBIOS置き換え</td><td><span class="status-pill status-unverified">不可</span></td><td>現時点では実用的な置き換えではありません。リリースはブロック中。</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3 style="margin-top:0;">関連ツール</h3>
+        <p class="muted">BiosDevKit、OpenDumper、zmd-rs、zmd-specは関連プロジェクト/ツールとして掲載しています。それぞれの状況は各プロジェクトページまたはリポジトリを参照してください。このページではこれらの互換性を主張しません。</p>
+        <p><a href={localePath(lang, '/projects/related/')}>関連プロジェクトを見る</a></p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>
